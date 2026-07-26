@@ -1,0 +1,32 @@
+version: "3.7"
+
+services:
+  apps:
+    build: .
+    ports:
+      - 8075:8080
+    depends_on:
+      - mysql
+    networks:
+      - mynetwork
+  mysql:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: studentuser
+      MYSQL_PASSWORD: studentpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+    driver: bridge
+volumes:
+  mysql_data:
+
